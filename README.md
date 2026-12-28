@@ -1,142 +1,52 @@
-# 🚨 Emergency Assistance
+# Emergency Assistance
 
-Emergency Assistance is a Flutter application designed to provide quick access to essential emergency services in Egypt. The app allows users to instantly open the phone dialer with the selected emergency number already entered, making it faster to contact emergency services when needed.
+Flutter app that gives quick access to emergency numbers in Egypt and to illustrated first aid steps.
 
-In addition, the application includes a First Aid section containing static articles with images to help users learn basic first aid procedures for common emergencies.
+## Features
 
----
+- Tap a service to open the phone dialer with its number already filled in
+- Services: police, ambulance, fire, roadside assistance, electricity, gas and tourist police
+- First aid articles with images for CPR, burns, bleeding and choking
+- Material Design 3 interface
 
-## ✨ Features
+The app opens the dialer only. The user still presses the call button.
 
-- 🚓 One-tap access to Police emergency number.
-- 🚑 One-tap access to Ambulance emergency number.
-- 🚒 One-tap access to Fire Department.
-- 🚗 Roadside assistance contact.
-- 📖 First Aid Articles.
-- 🖼️ Images for each first aid topic.
-- 📱 Clean and responsive Material Design 3 UI.
-- 🔗 Opens the native phone dialer using `url_launcher`.
+## Built with
 
----
+- Flutter and Dart
+- `url_launcher` to open the phone dialer
 
-## 📱 Screens
-
-- Home Screen
-- Emergency Services
-- First Aid Articles
-- Article Details
-
----
-
-## 🛠️ Built With
-
-- Flutter
-- Dart
-- Material Design 3
-- url_launcher
-
----
-
-## 📂 Project Structure
+## Project structure
 
 ```
 lib/
-│
-├── core/
-│   ├── app_colors.dart
-│   └── app_theme.dart
-│
-├── data/
-│   └── articles_data.dart
-│
-├── models/
-│   ├── article.dart
-│   └── emergency_service.dart
-│
-├── screens/
-│   ├── home_screen.dart
-│   ├── articles_screen.dart
-│   └── article_details_screen.dart
-│
-├── services/
-│   └── call_service.dart
-│
-├── widgets/
-│   ├── emergency_card.dart
-│   └── article_card.dart
-│
-├── app.dart
-└── main.dart
+├── core/       Colors, theme and article content
+├── models/     Article and emergency service models
+├── screens/    Home, articles and article details
+├── services/   Phone dialer
+└── widgets/    Service and article cards
 ```
 
----
+## Run it
 
-## 🚀 Getting Started
-
-### Clone the repository
+You need a Flutter version that includes Dart 3.12.2 or later.
 
 ```bash
-git clone https://github.com/your-username/emergency_assistance.git
-```
-
-### Install dependencies
-
-```bash
+git clone https://github.com/abdelrahmanzaher74/emergency_assistance.git
+cd emergency_assistance
 flutter pub get
-```
-
-### Run the project
-
-```bash
 flutter run
 ```
 
----
+## Ideas for later
 
-## 📦 Dependencies
+- Arabic language support
+- Search and favorites for articles
+- Nearby hospitals on a map
+- Dark mode
 
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  url_launcher: ^6.3.1
-  google_fonts: ^6.3.3
-```
+## Team
 
----
-
-## 📸 Screenshots
-
-Add screenshots here after uploading them.
-
-| Home | Articles | Details |
-|------|----------|---------|
-| Screenshot | Screenshot | Screenshot |
-
----
-
-## 🎯 Future Improvements
-
-- Dark Mode
-- Search in First Aid Articles
-- Favorite Articles
-- Arabic & English Languages
-- Offline Database
-- Emergency Location Sharing
-- Push Notifications
-- Nearby Hospitals using Google Maps
-
----
-
-## 👨‍💻 Authors
-
-**Abdelrahman Zaher**
-**shahd Ahmed Salah**
-**Yara Emad**
-
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+- [Abdelrahman Zaher](https://github.com/abdelrahmanzaher74)
+- Shahd Ahmed Salah
+- Yara Emad

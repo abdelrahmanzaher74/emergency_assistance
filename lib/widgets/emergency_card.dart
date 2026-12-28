@@ -49,7 +49,7 @@ class EmergencyCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: service.color.withOpacity(.2),
+                color: service.color.withValues(alpha: .2),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               )
@@ -95,7 +95,7 @@ class EmergencyCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis, // حماية في حالة النصوص الطويلة مثل (Medical Emergency)
                         style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white.withOpacity(0.85),
+                          color: Colors.white.withValues(alpha: 0.85),
                         ),
                       ),
                     ],

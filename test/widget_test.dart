@@ -1,34 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:emergency_assistancee/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:emergency_assistancee/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp() as Widget);
+  testWidgets('shows each emergency service once', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(const EmergencyApp());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    for (final number in ['122', '123', '180', '01221110000', '121', '129', '126']) {
+      expect(find.text(number), findsOneWidget);
+    }
   });
-}
 
-class MyApp {
-  const MyApp();
+  testWidgets('asks before opening the dialer', (tester) async {
+    await tester.pumpWidget(const EmergencyApp());
+
+    await tester.tap(find.text('Police'));
+    await tester.pumpAndSettle();
+    expect(find.text('Call 122 ?'), findsOneWidget);
+
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Call 122 ?'), findsNothing);
+  });
+
+  testWidgets('opens the first aid articles', (tester) async {
+    await tester.pumpWidget(const EmergencyApp());
+
+    await tester.tap(find.text('First Aid Steps'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('CPR'), findsWidgets);
+  });
 }

@@ -39,13 +39,6 @@ class HomeScreen extends StatelessWidget {
         color: AppColors.road,
       ),
       EmergencyService(
-        title: "Police",
-        subtitle: "Emergency Police",
-        number: "122",
-        icon: Icons.local_police,
-        color: AppColors.police,
-      ),
-      EmergencyService(
         title: "Electricity",
         subtitle: "Electric Emergency",
         number: "121",

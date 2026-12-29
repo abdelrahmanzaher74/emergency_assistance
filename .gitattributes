@@ -1,0 +1,8 @@
+# Flutter generates these folders for each platform.
+# GitHub should not count them as the language of the app.
+android/** linguist-vendored
+ios/** linguist-vendored
+linux/** linguist-vendored
+macos/** linguist-vendored
+web/** linguist-vendored
+windows/** linguist-vendored

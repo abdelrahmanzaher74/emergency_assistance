@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/app_colors.dart';
 import '../models/emergency_service.dart';
@@ -90,6 +91,7 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle.dark, // Dark status bar icons on the light background
         title: Text(
           "Emergency Assistance",
           style: theme.textTheme.titleLarge?.copyWith(

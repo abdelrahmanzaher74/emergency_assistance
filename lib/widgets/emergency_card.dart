@@ -25,16 +25,25 @@ class EmergencyCard extends StatelessWidget {
             builder: (_) {
               return AlertDialog(
                 title: Text(service.title),
-                content: Text("Call ${service.number} ?"),
+                content: Text("Call ${service.number}?"),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: const Text("Cancel"),
                   ),
                   FilledButton(
-                    onPressed: () {
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
                       Navigator.pop(context);
-                      CallService.call(service.number);
+                      if (!await CallService.call(service.number)) {
+                        messenger.showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              "This device can't open a dialer. Call ${service.number} from a phone.",
+                            ),
+                          ),
+                        );
+                      }
                     },
                     child: const Text("Call"),
                   ),

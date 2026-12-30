@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.3
+          cache: true
+
+      - name: Check, test and build
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk emergency-assistance.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emergency-assistance-apk
+          path: emergency-assistance.apk
+
+      - name: Publish the APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" emergency-assistance.apk
+          --title "Emergency Assistance ${GITHUB_REF_NAME#v}"
+          --notes "Needs Android 7.0 or later. Download emergency-assistance.apk, open it on the phone and allow the install. The app opens the dialer only, so nothing is called until you press call."

@@ -7,6 +7,27 @@ import 'articles_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  void _showAbout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text("About this app"),
+        content: const Text(
+          "The numbers are for Egypt. The app opens your phone's dialer with "
+          "the number filled in, and you press call.\n\n"
+          "The first aid steps are general guidance. They do not replace "
+          "a doctor or first aid training.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text("OK"),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final services = [
@@ -80,7 +101,8 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline, color: Colors.black54),
-            onPressed: () {}, // Optional placeholder for app info/guidelines
+            tooltip: "About",
+            onPressed: () => _showAbout(context),
           ),
         ],
       ),

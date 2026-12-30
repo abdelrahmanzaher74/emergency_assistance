@@ -21,11 +21,11 @@ void main() {
 
     await tester.tap(find.text('Police'));
     await tester.pumpAndSettle();
-    expect(find.text('Call 122 ?'), findsOneWidget);
+    expect(find.text('Call 122?'), findsOneWidget);
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    expect(find.text('Call 122 ?'), findsNothing);
+    expect(find.text('Call 122?'), findsNothing);
   });
 
   testWidgets('opens the first aid articles', (tester) async {
@@ -35,5 +35,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('CPR'), findsWidgets);
+  });
+
+  testWidgets('explains what the app does', (tester) async {
+    await tester.pumpWidget(const EmergencyApp());
+
+    await tester.tap(find.byTooltip('About'));
+    await tester.pumpAndSettle();
+    expect(find.text('About this app'), findsOneWidget);
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('About this app'), findsNothing);
   });
 }
